@@ -1,62 +1,65 @@
+"use client";
 
-import { useForm } from "react-hook-form";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+ 
+import Modal from "@/components/generics/modal";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Truck } from "lucide-react";
 
-
-interface ReusableModalProps {
-  title?: string;
-  triggerText?: string;
-  onSubmit: (data:unknown) => void;
+interface AddTruckModalProps {
+  onAddTruck: (truckData: Record<string, string>) => void;
 }
 
-export default function ReusableModal({ title, triggerText, onSubmit }:ReusableModalProps) {
-  const { register, handleSubmit, reset } = useForm();
+export default function AddTruckModal({ onAddTruck }: AddTruckModalProps) {
+  const truckInputs = [
+    {
+      id: "plateNumber",
+      label: "Plate Number",
+      type: "text" as const,
+      placeholder: "01-A123BC",
+      required: true,
+    },
+    {
+      id: "driverName",
+      label: "Driver Name",
+      type: "text" as const,
+      placeholder: "John Doe",
+      required: true,
+    },
+    {
+      id: "phone",
+      label: "Phone Number",
+      type: "tel" as const,
+      placeholder: "+998 90 123 4567",
+    },
+    {
+      id: "capacity",
+      label: "Capacity (tons)",
+      type: "number" as const,
+      placeholder: "20",
+    },
+  ];
 
-  const handleFormSubmit = (data: unknown) => {
-    onSubmit(data);
-    reset();  
+  const handleSubmit = (data: Record<string, string>) => {
+    // Call the parent function with truck data
+    onAddTruck(data);
+    console.log("Truck added:", data);
   };
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button>{triggerText || "Open Modal"}</Button>
-      </DialogTrigger>
-
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>{title || "Modal Title"}</DialogTitle>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
-          <div>
-            <label className="block mb-1">Name</label>
-            <Input placeholder="Enter name" {...register("name")} required />
-          </div>
-          <div>
-            <label className="block mb-1">Email</label>
-            <Input
-              placeholder="Enter email"
-              type="email"
-              {...register("email")}
-              required
-            />
-          </div>
-
-          <DialogFooter>
-            <Button type="submit">Submit</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <Modal
+      triggerButton={
+        <Button className="flex items-center gap-2">
+          <Truck className="w-4 h-4" />
+          Add New Truck
+        </Button>
+      }
+      title="Add New Truck"
+      description="Enter truck information"
+      inputs={truckInputs}
+      onSubmit={handleSubmit}
+      submitText="Add Truck"
+      cancelText="Cancel"
+      size="md"
+    />
   );
 }
