@@ -23,10 +23,15 @@ export const routes: AppRoute[] = [
   {
     path: "/",
     element: <MainLayout />,
-    label: "Dashboard",
-    icon: marshurt,
-    sidebar: true,
     children: [
+      {
+        index: true,
+        element: <Dashboard />,
+        label: "Dashboard",
+        icon: jadval, 
+        sidebar: true,
+      },
+
       {
         path: "/marshurtlar",
         element: <MarshurtPage />,

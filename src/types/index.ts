@@ -5,7 +5,8 @@ export type ThemeType = "light" | "dark" | "system"
 
 // app route
 export interface AppRoute {
-  path: string;
+  index?:boolean
+  path?: string;
   element: React.ReactNode;
   label?: string;       
   icon?:string
